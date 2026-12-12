@@ -35,3 +35,17 @@ Résultat pour **tous** : `SecurityException: Permission Denial: attempt to chan
 Fire OS 5.2.9.5 interdit au shell ADB (uid 2000) de désactiver les paquets système.
 → **Aucun paquet n'a été modifié**, rien à annuler (`pm list packages -d` est vide).
 Vérification : HOME → `com.amazon.tv.launcher/.ui.HomeActivity_vNext`, OK.
+
+## 2026-12-12 : Installation de FLauncher (launcher alternatif)
+
+- Source : https://gitlab.com/flauncher/flauncher/-/releases/0.18.0/downloads/flauncher-0.18.0.apk (release officielle GitLab)
+- SHA-256 : `376fc528c880cdf7c7c04b2d3708c69f911144498218babb6300808b772af32e`
+- APK conservé localement dans `apks/` (non versionné)
+
+| Commande lancée | Annulation |
+|---|---|
+| `adb install apks/flauncher-0.18.0.apk` → paquet `me.efesser.flauncher` | `adb uninstall me.efesser.flauncher` |
+
+Mémoire : FLauncher ≈ 70 Mo (PSS) contre ≈ 126 Mo pour `com.amazon.tv.launcher`.
+L'accueil Amazon n'a pas été touché (sa désactivation est de toute façon bloquée).
+Note : HOME simulé via `input keyevent KEYCODE_HOME` est ignoré par Fire OS 5, donc le test doit se faire avec la télécommande physique.
