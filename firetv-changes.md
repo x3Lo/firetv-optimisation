@@ -51,3 +51,12 @@ L'accueil Amazon n'a pas été touché (sa désactivation est de toute façon bl
 Note : HOME simulé via `input keyevent KEYCODE_HOME` est ignoré par Fire OS 5, donc le test doit se faire avec la télécommande physique.
 Test avec la télécommande physique : HOME → **accueil Amazon** (Fire OS 5 force le launcher Amazon).
 Contournement retenu : FLauncher épinglé en 1re position sur l'accueil Amazon (HOME puis OK). Aucune commande ADB, donc rien à annuler.
+
+## 2026-12-12 : Réglages FLauncher (via ⚙️, navigation simulée par `input keyevent`)
+
+| Réglage | Avant → Après | Annulation |
+|---|---|---|
+| App card highlight animation | ON → **OFF** (corrige le clignotement du cadre, dû aux animations système à 0) | ⚙️ FLauncher → remettre ON |
+| Crash Reporting (Firebase) | ON → **OFF** | ⚙️ FLauncher → remettre ON |
+| Analytics Reporting (Firebase) | ON → **OFF** | ⚙️ FLauncher → remettre ON |
+| Use 24-hour time format | ON (basculé par erreur puis remis à ON, inchangé au final) | — |
