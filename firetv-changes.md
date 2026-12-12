@@ -118,3 +118,16 @@ Après le reboot, Magisk est actif (`/sbin/su -> ./magisk`, `magiskd` ≈ 0,7 Mo
 
 Vérification : `adb shell su -c id` → `uid=0(root) gid=0(root) context=u:r:magisk:s0`. `magisk -c` → `25.2:MAGISK:R (25200)`. **Root OK.**
 Mémoire après reboot : Free RAM ≈ 206 Mo. FLauncher ≈ 101 Mo, appli Magisk ≈ 30 Mo (seulement quand elle est ouverte), home-redirect ≈ 3,4 Mo.
+
+## 2026-12-12 : Nettoyage des contournements (home-redirect + FLauncher désinstallés)
+
+Avec le root, on désactivera proprement le launcher Amazon (étape suivante). Les contournements sans root sont donc retirés.
+
+| Commande lancée | Annulation |
+|---|---|
+| `am force-stop com.homeredirect` | — |
+| `adb uninstall com.homeredirect` (supprime aussi l'autorisation `GET_USAGE_STATS` et le `BootReceiver`) | `adb install -r home-redirect/build/home-redirect.apk` puis `appops set com.homeredirect GET_USAGE_STATS allow` puis `am startservice -n com.homeredirect/.WatchService` (le build est sur la copie Windows du dépôt, non versionné) |
+| `adb uninstall me.efesser.flauncher` | `adb install apks/flauncher-0.18.0.apk` (SHA-256 dans l'entrée FLauncher ; réglages FLauncher à refaire) |
+
+Vérification : `pm list packages` ne liste plus aucun des deux. HOME → `com.amazon.tv.launcher/.ui.HomeActivity_vNext` affiché, aucun crash dans logcat.
+Mémoire : Free RAM ≈ 206 Mo → **≈ 333 Mo**.
