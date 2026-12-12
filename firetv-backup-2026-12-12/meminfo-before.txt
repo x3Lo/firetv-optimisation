@@ -1,0 +1,192 @@
+Applications Memory Usage (kB):
+Uptime: 2517342595 Realtime: 2517342595
+
+Total PSS by process:
+    153,293K: com.amazon.tv.launcher (pid 21187 / activities)
+     96,268K: com.netflix.ninja (pid 29916 / activities)
+     54,285K: system (pid 1003)
+     41,353K: com.amazon.vizzini (pid 1400)
+     40,452K: surfaceflinger (pid 147)
+     40,067K: com.amazon.tv.settings.v2 (pid 10879)
+     32,930K: com.amazon.avod (pid 12195)
+     31,426K: com.amazon.device.services (pid 1162)
+     19,089K: com.amazon.whisperlink.core.android (pid 12482)
+     15,742K: com.amazon.tv.devicecontrol (pid 1464)
+     12,290K: com.amazon.whisperjoin.middleware.np (pid 12528)
+     12,268K: com.amazon.kso.blackbird (pid 2585)
+     12,211K: com.amazon.client.metrics (pid 1571)
+     11,267K: com.amazon.tcomm (pid 1423)
+     11,147K: com.android.bluetooth (pid 2143)
+     10,805K: com.amazon.ceviche (pid 17845)
+      9,412K: com.amazon.device.messaging (pid 21249)
+      8,870K: com.amazon.tv.ime (pid 1382)
+      8,743K: com.amazon.prism.android.service:remote (pid 12233)
+      8,426K: com.amazon.imp (pid 1413)
+      7,289K: com.amazon.discoveryservice.core.android (pid 11691)
+      7,123K: com.amazon.whisperjoin.wss.wifiprovisioner (pid 20281)
+      5,285K: mediaserver (pid 21641)
+      4,841K: com.amazon.device.software.ota (pid 9345)
+      4,756K: logd (pid 142)
+      4,593K: com.dolby (pid 1485)
+      4,411K: com.amazon.connectivitycontroller (pid 2830)
+      4,379K: com.amazon.device.rdmapplication (pid 2900)
+      4,027K: com.android.providers.tv (pid 12363)
+      3,976K: com.amazon.identity.auth.device.authorization (pid 12346)
+      3,778K: com.amazon.device.blepa (pid 29268)
+      3,724K: com.amazon.device.bluetoothkeymaplib (pid 10459)
+      3,625K: com.amazon.tv.notificationcenter (pid 10639)
+      3,439K: com.amazon.platform.fdrw (pid 10824)
+      3,337K: com.amazon.tv.settings.core (pid 10947)
+      3,327K: com.amazon.perfc (pid 10537)
+      3,205K: drmserver (pid 21645)
+      2,939K: zygote (pid 197)
+      1,535K: sh (pid 205)
+      1,428K: netd (pid 162)
+        954K: keystore (pid 176)
+        940K: wpa_supplicant (pid 1301)
+        922K: vitals_collection_agent (pid 170)
+        650K: perfstatsd (pid 245)
+        574K: debuggerd (pid 163)
+        574K: dumpsys (pid 12710)
+        546K: vold (pid 146)
+        517K: /init (pid 1)
+        517K: inlocservice (pid 137)
+        513K: perfmonitord (pid 196)
+        440K: ueventd (pid 97)
+        418K: sdcard (pid 208)
+        378K: hdmi (pid 193)
+        366K: neo-service-coordinator (pid 995)
+        340K: nvram_agent_binder (pid 151)
+        334K: neo-init (pid 994)
+        328K: mdp_server (pid 189)
+        301K: installd (pid 166)
+        299K: sh (pid 155)
+        278K: lmkd (pid 144)
+        264K: adbd (pid 253)
+        256K: thermald (pid 187)
+        251K: servicemanager (pid 145)
+        241K: logcat (pid 2280)
+        214K: dnsmasq (pid 1793)
+        204K: healthd (pid 143)
+        203K: dhcpcd (pid 14268)
+        191K: kisd (pid 136)
+        181K: sh (pid 2154)
+        160K: btremoted (pid 206)
+        160K: socks (pid 5167)
+        152K: rpmb_svc (pid 160)
+
+Total PSS by OOM adjustment:
+     72,266K: Native
+         40,452K: surfaceflinger (pid 147)
+          5,285K: mediaserver (pid 21641)
+          4,756K: logd (pid 142)
+          3,205K: drmserver (pid 21645)
+          2,939K: zygote (pid 197)
+          1,535K: sh (pid 205)
+          1,428K: netd (pid 162)
+            954K: keystore (pid 176)
+            940K: wpa_supplicant (pid 1301)
+            922K: vitals_collection_agent (pid 170)
+            650K: perfstatsd (pid 245)
+            574K: debuggerd (pid 163)
+            574K: dumpsys (pid 12710)
+            546K: vold (pid 146)
+            517K: /init (pid 1)
+            517K: inlocservice (pid 137)
+            513K: perfmonitord (pid 196)
+            440K: ueventd (pid 97)
+            418K: sdcard (pid 208)
+            378K: hdmi (pid 193)
+            366K: neo-service-coordinator (pid 995)
+            340K: nvram_agent_binder (pid 151)
+            334K: neo-init (pid 994)
+            328K: mdp_server (pid 189)
+            301K: installd (pid 166)
+            299K: sh (pid 155)
+            278K: lmkd (pid 144)
+            264K: adbd (pid 253)
+            256K: thermald (pid 187)
+            251K: servicemanager (pid 145)
+            241K: logcat (pid 2280)
+            214K: dnsmasq (pid 1793)
+            204K: healthd (pid 143)
+            203K: dhcpcd (pid 14268)
+            191K: kisd (pid 136)
+            181K: sh (pid 2154)
+            160K: btremoted (pid 206)
+            160K: socks (pid 5167)
+            152K: rpmb_svc (pid 160)
+     54,285K: System
+         54,285K: system (pid 1003)
+    112,807K: Persistent
+         41,353K: com.amazon.vizzini (pid 1400)
+         31,426K: com.amazon.device.services (pid 1162)
+         15,742K: com.amazon.tv.devicecontrol (pid 1464)
+         11,267K: com.amazon.tcomm (pid 1423)
+          8,426K: com.amazon.imp (pid 1413)
+          4,593K: com.dolby (pid 1485)
+     11,147K: Persistent Service
+         11,147K: com.android.bluetooth (pid 2143)
+    153,293K: Foreground
+        153,293K: com.amazon.tv.launcher (pid 21187 / activities)
+     50,791K: Visible
+         12,268K: com.amazon.kso.blackbird (pid 2585)
+         12,211K: com.amazon.client.metrics (pid 1571)
+          9,412K: com.amazon.device.messaging (pid 21249)
+          8,743K: com.amazon.prism.android.service:remote (pid 12233)
+          4,379K: com.amazon.device.rdmapplication (pid 2900)
+          3,778K: com.amazon.device.blepa (pid 29268)
+     13,281K: Perceptible
+          8,870K: com.amazon.tv.ime (pid 1382)
+          4,411K: com.amazon.connectivitycontroller (pid 2830)
+     31,379K: A Services
+         19,089K: com.amazon.whisperlink.core.android (pid 12482)
+         12,290K: com.amazon.whisperjoin.middleware.np (pid 12528)
+    121,485K: B Services
+         96,268K: com.netflix.ninja (pid 29916 / activities)
+         10,805K: com.amazon.ceviche (pid 17845)
+          7,289K: com.amazon.discoveryservice.core.android (pid 11691)
+          7,123K: com.amazon.whisperjoin.wss.wifiprovisioner (pid 20281)
+    103,293K: Cached
+         40,067K: com.amazon.tv.settings.v2 (pid 10879)
+         32,930K: com.amazon.avod (pid 12195)
+          4,841K: com.amazon.device.software.ota (pid 9345)
+          4,027K: com.android.providers.tv (pid 12363)
+          3,976K: com.amazon.identity.auth.device.authorization (pid 12346)
+          3,724K: com.amazon.device.bluetoothkeymaplib (pid 10459)
+          3,625K: com.amazon.tv.notificationcenter (pid 10639)
+          3,439K: com.amazon.platform.fdrw (pid 10824)
+          3,337K: com.amazon.tv.settings.core (pid 10947)
+          3,327K: com.amazon.perfc (pid 10537)
+
+Total PSS by category:
+    175,510K: Dalvik
+     72,692K: EGL mtrack
+     71,308K: Native
+     54,016K: GL mtrack
+     44,663K: .dex mmap
+     42,599K: Unknown
+     26,747K: .art mmap
+     17,710K: .oat mmap
+     13,704K: .so mmap
+      8,755K: Dalvik Other
+      8,400K: Stack
+      5,817K: .apk mmap
+      2,158K: Other mmap
+        266K: Other dev
+         27K: .jar mmap
+         20K: Ashmem
+          0K: Cursor
+          0K: Gfx dev
+          0K: .ttf mmap
+          0K: Other mtrack
+
+Total RAM: 895216 kB (status normal)
+Avail RAM: 124292 kB
+ Free RAM: 231329 kB (103293 cached pss + 58148 cached kernel + 69888 free)
+ Used RAM: 711554 kB (620734 used pss + 90820 kernel)
+ Lost RAM: 36518 kB
+     ZRAM: 76376 kB physical used for 184968 kB in swap (262140 kB total swap)
+      KSM: 43412 kB saved from shared 1304 kB
+           67204 kB unshared; 249356 kB volatile
+   Tuning: 96 (large 256), oom 210240 kB, restore limit 70080 kB (high-end-gfx)

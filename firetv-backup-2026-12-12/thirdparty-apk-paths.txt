@@ -1,0 +1,7 @@
+package:/data/app/com.amazon.firetv.youtube-1/base.apk=com.amazon.firetv.youtube
+package:/data/app/com.spotify.tv.android-1/base.apk=com.spotify.tv.android
+package:/data/app/com.canal.android.canal-1/base.apk=com.canal.android.canal
+package:/data/app/fr.m6.m6replay.firetv-1/base.apk=fr.m6.m6replay.firetv
+package:/data/app/fr.tf1.mytf1-1/base.apk=fr.tf1.mytf1
+package:/data/app/tv.twitch.android.viewer-2/base.apk=tv.twitch.android.viewer
+package:/data/app/com.netflix.ninja-1/base.apk=com.netflix.ninja

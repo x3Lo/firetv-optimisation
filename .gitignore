@@ -1,0 +1,6 @@
+# Binaires Android platform-tools : non versionnés
+*
+!.gitignore
+!firetv-changes.md
+!firetv-backup-*/
+!firetv-backup-*/**

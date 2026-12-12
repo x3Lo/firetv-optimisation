@@ -1,0 +1,7 @@
+com.amazon.firetv.youtube
+com.canal.android.canal
+com.netflix.ninja
+com.spotify.tv.android
+fr.m6.m6replay.firetv
+fr.tf1.mytf1
+tv.twitch.android.viewer
