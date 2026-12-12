@@ -163,3 +163,17 @@ Vérifications :
 Le dépôt GitHub est passé en public. Les valeurs qui identifient l'appareil, son propriétaire ou le domicile ont été remplacées **dans tout l'historique** (`git filter-repo --replace-text`) par des repères : `<numéro-de-série>`, `<android_id>`, `<mac-bluetooth-stick>`, `<bssid-box-wifi>` (le BSSID d'une box permet de géolocaliser un domicile), `<mac-appareil-bt-1…4>` (appareils Bluetooth appairés), `<prénom>` (nom de l'appareil).
 Les vraies valeurs restent sur le stick (`getprop`, `settings get …`), et le numéro de série s'obtient avec `adb devices`. `restore.sh` n'utilise aucune de ces valeurs, il marche toujours.
 Copie complète d'avant le masquage, **à ne pas publier** : `firetv-optimisation-avant-masquage.tgz`, sur le disque externe.
+Adresse e-mail des commits : remplacée dans tout l'historique par l'adresse noreply GitHub (`git filter-repo --mailmap`), puis `git push --force-with-lease` sur `main`. Les anciens commits restent consultables sur GitHub par leur identifiant exact tant que GitHub ne les a pas purgés (demande possible au support : « Remove sensitive data »). Aucun fork.
+⚠️ Toute copie locale d'avant (Windows `Downloads\platform-tools`) est à réaligner : `git fetch origin && git reset --hard origin/main`.
+
+## État au 2026-12-12 (fin de session) et suite
+
+**État** : bootloader débloqué (amonet), TWRP 3.2.3-0, root Magisk 25.2 (shell autorisé), 26 paquets Amazon désactivés (télémétrie, pubs, OTA), persistant après redémarrage. Accueil = launcher Amazon (encore actif). FLauncher et home-redirect désinstallés. Le stick est refermé : le court-circuit n'est plus nécessaire, sauf pour débriquer.
+Accès : ADB Wi-Fi `adb connect 192.168.1.28:5555` (ou USB) ; TWRP : `adb reboot recovery`.
+
+**Fichiers hors dépôt** (disque externe Crucial X8, dossier `backup\`) : backup TWRP `firetv-tank-twrp-2026-12-12/`, APK Magisk dans `firetv-optimisation/apks/` (non versionné), `firetv-optimisation-avant-masquage.tgz` (contient les identifiants : ne pas publier).
+
+**Reste à faire** :
+1. Launcher Flutter comme HOME (intent `CATEGORY_HOME`, sans service de redirection) : vérifier minSdk Flutter ↔ API 22, puis désactiver `com.amazon.tv.launcher` et `com.amazon.firehomestarter` **au moment de** l'installation (sinon plus d'écran d'accueil).
+2. Lot C Alexa (`vizzini`, `alexa.*`, `tv.alexaalerts`, `tv.alexanotifications`) : à décider (désactiver = plus de commande vocale).
+3. Prime Video (`avod`) et Silk (`cloud9`) : laissés actifs.
