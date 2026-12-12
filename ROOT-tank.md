@@ -19,7 +19,7 @@ Version de l'outil : **amonet-tank-v1.2.2.zip** (pièce jointe du 1er message, 8
 - Un médiator ou une spatule en plastique pour ouvrir le stick
 
 ## Préparation (sur Windows)
-1. Télécharger l'ISO Ubuntu Desktop (ubuntu.com) et Rufus (rufus.ie), puis créer la clé live.
+1. Télécharger l'ISO **Ubuntu Desktop 24.04 LTS** (ubuntu.com) et la copier telle quelle sur la clé MediCat/Ventoy (ou créer une clé dédiée avec Rufus).
 2. Télécharger `amonet-tank-v1.2.2.zip` depuis le 1er message du fil XDA (il faut peut-être un compte XDA). Le copier sur une 2e clé USB, ou le retélécharger depuis Ubuntu.
 3. Redémarrer le PC sur la clé (touche F12, F8 ou Échap au démarrage selon le PC), puis choisir « Try Ubuntu ».
 
@@ -27,7 +27,8 @@ Version de l'outil : **amonet-tank-v1.2.2.zip** (pièce jointe du 1er message, 8
 ```
 sudo add-apt-repository universe
 sudo apt update
-sudo apt install python3 python3-serial android-tools-adb android-tools-fastboot
+sudo apt install python3 python3-serial adb fastboot
+# (anciens noms, si la ligne ci-dessus échoue : android-tools-adb android-tools-fastboot)
 sudo systemctl stop ModemManager
 sudo systemctl disable ModemManager
 ```
