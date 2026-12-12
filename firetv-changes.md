@@ -63,13 +63,16 @@ Contournement retenu : FLauncher épinglé en 1re position sur l'accueil Amazon 
 
 ## 2026-12-12 : Service « Home vers FLauncher » (fait maison, dossier `home-redirect/`)
 
-Service d'accessibilité minimal (~30 lignes, `home-redirect/src/.../HomeService.java`) : quand `com.amazon.tv.launcher` passe au premier plan, il lance FLauncher. N'écoute que les changements de fenêtre du launcher Amazon, ne lit aucun contenu. Compilé avec `home-redirect/build.sh` (SDK Android local, sans Gradle).
+**v1 (accessibilité) : abandonnée.** Fire OS 5.2.9.5 force `accessibility_enabled=0` et n'affiche pas les services tiers dans Paramètres > Accessibilité.
+
+**v2 (statistiques d'utilisation) : fonctionne.** `WatchService` lit toutes les 300 ms les derniers changements d'appli au premier plan (`UsageStatsManager.queryEvents`, fenêtre glissante de 10 s). Quand `com.amazon.tv.launcher/...HomeActivity*` passe au premier plan, il ouvre FLauncher. Le menu rapide et les paramètres Amazon ne sont pas touchés. Service au premier plan (~16 Mo), relancé au démarrage par `BootReceiver`.
+Compilation : `sh home-redirect/build.sh` (SDK Android local, sans Gradle).
 
 | Commande lancée | Annulation |
 |---|---|
-| `adb install -r home-redirect/build/home-redirect.apk` → `com.homeredirect` | `adb uninstall com.homeredirect` |
-| `settings put secure enabled_accessibility_services ...` → **ignoré** (reste `null`) | — |
-| `content insert --uri content://settings/secure --bind name:s:enabled_accessibility_services --bind value:s:com.homeredirect/com.homeredirect.HomeService` → **enregistré** | `settings delete secure enabled_accessibility_services` |
-| `settings put secure accessibility_enabled 1` (et via `content insert`) → **forcé à 0 par Fire OS** | — |
+| `adb install -r home-redirect/build/home-redirect.apk` → `com.homeredirect` | `adb uninstall com.homeredirect` (supprime tout) |
+| `appops set com.homeredirect GET_USAGE_STATS allow` | `appops set com.homeredirect GET_USAGE_STATS default` |
+| `am startservice -n com.homeredirect/.WatchService` | `am force-stop com.homeredirect` (pause jusqu'au prochain redémarrage) |
+| (v1) `content insert ... enabled_accessibility_services=com.homeredirect/...` | déjà annulé : `settings delete secure enabled_accessibility_services` |
 
-État : service installé mais **pas actif** (Fire OS refuse `accessibility_enabled=1` depuis ADB, et l'ouverture du menu Accessibilité par ADB est refusée : `requires com.amazon.tv.permission.LAUNCHER_SETTINGS`). Reste à essayer l'activation à la main dans Paramètres > Accessibilité.
+Test : YouTube → accueil Amazon → FLauncher en moins d'une seconde. OK.
