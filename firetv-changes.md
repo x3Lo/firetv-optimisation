@@ -25,7 +25,13 @@ Valeurs notables : écran de veille = `com.amazon.ftv.screensaver`, clavier = `c
 | `settings put global transition_animation_scale 0` | `settings put global transition_animation_scale 1` (ou `settings delete global transition_animation_scale`) |
 | `settings put global animator_duration_scale 0` | `settings put global animator_duration_scale 1` (ou `settings delete global animator_duration_scale`) |
 
-## Paquets désactivés
+## Paquets : désactivation impossible (2026-12-12)
 
-| Paquet | Commande lancée | Annulation | Launcher OK ? |
-|---|---|---|---|
+Tentative de `pm disable-user --user 0 <paquet>` sur le lot A (télémétrie) :
+`client.metrics`, `device.metrics`, `tv.fw.metrics`, `perfcollection`, `device.crashmanager`, `device.logmanager`, `dp.logger`.
+Tentatives de test sur d'autres lots : `kso.blackbird`, `imdb.tv.android.app`, `vizzini`.
+
+Résultat pour **tous** : `SecurityException: Permission Denial: attempt to change component state`.
+Fire OS 5.2.9.5 interdit au shell ADB (uid 2000) de désactiver les paquets système.
+→ **Aucun paquet n'a été modifié**, rien à annuler (`pm list packages -d` est vide).
+Vérification : HOME → `com.amazon.tv.launcher/.ui.HomeActivity_vNext`, OK.
