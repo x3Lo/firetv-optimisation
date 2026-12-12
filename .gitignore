@@ -8,3 +8,4 @@
 !home-redirect/**
 home-redirect/build/
 home-redirect/debug.keystore
+!ROOT-tank.md
