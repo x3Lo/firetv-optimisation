@@ -76,3 +76,19 @@ Compilation : `sh home-redirect/build.sh` (SDK Android local, sans Gradle).
 | (v1) `content insert ... enabled_accessibility_services=com.homeredirect/...` | déjà annulé : `settings delete secure enabled_accessibility_services` |
 
 Test : YouTube → accueil Amazon → FLauncher en moins d'une seconde. OK.
+
+## 2026-12-12 : Backup TWRP complet (avant root)
+
+Contexte : PC démarré sur Ubuntu live, stick dans TWRP 3.2.3-0, vu en ADB USB (`adb devices` → `recovery`).
+Commandes lancées depuis Ubuntu (ADB USB, sans le préfixe `-s 192.168.1.28:5555`).
+
+| Commande lancée | Annulation |
+|---|---|
+| `adb shell twrp backup BSD firetv-stock` → boot + system + data (hors stockage interne), 2940 Mo, 211 s | Aucune nécessaire (lecture seule). Pour supprimer la copie sur le stick : `adb shell rm -r /sdcard/TWRP/BACKUPS/<numéro-de-série>/firetv-stock` |
+| `adb pull /sdcard/TWRP/BACKUPS ~/backup-firetv/` | — |
+
+Vérification : `md5sum -c *.md5` → boot, system, data.ext4.win000, data.ext4.win001 : **OK**.
+Copie durable : disque Crucial X8, `backup/firetv-tank-twrp-2026-12-12/` (vérifiée MD5 OK).
+Copie aussi présente sur le stick : `/sdcard/TWRP/BACKUPS/<numéro-de-série>/firetv-stock` (⚠️ effacée par un wipe Data).
+
+**Restauration complète** : copier le dossier sur le stick (`adb push <dossier> /sdcard/TWRP/BACKUPS/<numéro-de-série>/firetv-stock`), puis dans TWRP : `adb shell twrp restore firetv-stock BSD`.
