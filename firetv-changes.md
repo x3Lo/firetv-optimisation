@@ -49,3 +49,5 @@ Vérification : HOME → `com.amazon.tv.launcher/.ui.HomeActivity_vNext`, OK.
 Mémoire : FLauncher ≈ 70 Mo (PSS) contre ≈ 126 Mo pour `com.amazon.tv.launcher`.
 L'accueil Amazon n'a pas été touché (sa désactivation est de toute façon bloquée).
 Note : HOME simulé via `input keyevent KEYCODE_HOME` est ignoré par Fire OS 5, donc le test doit se faire avec la télécommande physique.
+Test avec la télécommande physique : HOME → **accueil Amazon** (Fire OS 5 force le launcher Amazon).
+Contournement retenu : FLauncher épinglé en 1re position sur l'accueil Amazon (HOME puis OK). Aucune commande ADB, donc rien à annuler.
