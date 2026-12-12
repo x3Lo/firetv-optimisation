@@ -92,3 +92,17 @@ Copie durable : disque Crucial X8, `backup/firetv-tank-twrp-2026-12-12/` (vérif
 Copie aussi présente sur le stick : `/sdcard/TWRP/BACKUPS/<numéro-de-série>/firetv-stock` (⚠️ effacée par un wipe Data).
 
 **Restauration complète** : copier le dossier sur le stick (`adb push <dossier> /sdcard/TWRP/BACKUPS/<numéro-de-série>/firetv-stock`), puis dans TWRP : `adb shell twrp restore firetv-stock BSD`.
+
+## 2026-12-12 : Root avec Magisk v25.2 (flash via TWRP)
+
+- Version : **Magisk v25.2**, dernière version compatible Android 5.x (support abandonné à partir de la v26).
+- Source : https://github.com/topjohnwu/Magisk/releases/download/v25.2/Magisk-v25.2.apk (release officielle GitHub), 11 278 270 octets (taille identique à celle annoncée par l'API GitHub)
+- SHA-256 : `0bdc32918b6ea502dca769b1c7089200da51ea1def170824c2812925b426d509` (identique après copie sur le stick)
+- APK conservé localement dans `apks/` (non versionné)
+
+| Commande lancée | Annulation |
+|---|---|
+| `adb push apks/Magisk-v25.2.apk /sdcard/Magisk-v25.2.zip` | `adb shell rm /sdcard/Magisk-v25.2.zip` |
+| `adb shell twrp install /sdcard/Magisk-v25.2.zip` → boot `/dev/block/mmcblk0p5` patché (« Stock boot image detected »), patchs amonet boot réappliqué et recovery déjà présent | Dans TWRP : `adb shell twrp restore firetv-stock B` (boot d'origine du backup, TWRP repatche via amonet) ; ou désinstallation depuis l'appli Magisk |
+
+Journal TWRP : `[amonet] Remove boot patch... OK` → Magisk → `[amonet] Install boot patch... OK` → `[amonet] Install recovery patch... ALREADY_INSTALLED`.
