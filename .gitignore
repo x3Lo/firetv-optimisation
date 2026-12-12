@@ -4,3 +4,7 @@
 !firetv-changes.md
 !firetv-backup-*/
 !firetv-backup-*/**
+!home-redirect/
+!home-redirect/**
+home-redirect/build/
+home-redirect/debug.keystore

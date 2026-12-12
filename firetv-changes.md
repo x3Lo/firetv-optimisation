@@ -60,3 +60,16 @@ Contournement retenu : FLauncher épinglé en 1re position sur l'accueil Amazon 
 | Crash Reporting (Firebase) | ON → **OFF** | ⚙️ FLauncher → remettre ON |
 | Analytics Reporting (Firebase) | ON → **OFF** | ⚙️ FLauncher → remettre ON |
 | Use 24-hour time format | ON (basculé par erreur puis remis à ON, inchangé au final) | — |
+
+## 2026-12-12 : Service « Home vers FLauncher » (fait maison, dossier `home-redirect/`)
+
+Service d'accessibilité minimal (~30 lignes, `home-redirect/src/.../HomeService.java`) : quand `com.amazon.tv.launcher` passe au premier plan, il lance FLauncher. N'écoute que les changements de fenêtre du launcher Amazon, ne lit aucun contenu. Compilé avec `home-redirect/build.sh` (SDK Android local, sans Gradle).
+
+| Commande lancée | Annulation |
+|---|---|
+| `adb install -r home-redirect/build/home-redirect.apk` → `com.homeredirect` | `adb uninstall com.homeredirect` |
+| `settings put secure enabled_accessibility_services ...` → **ignoré** (reste `null`) | — |
+| `content insert --uri content://settings/secure --bind name:s:enabled_accessibility_services --bind value:s:com.homeredirect/com.homeredirect.HomeService` → **enregistré** | `settings delete secure enabled_accessibility_services` |
+| `settings put secure accessibility_enabled 1` (et via `content insert`) → **forcé à 0 par Fire OS** | — |
+
+État : service installé mais **pas actif** (Fire OS refuse `accessibility_enabled=1` depuis ADB, et l'ouverture du menu Accessibilité par ADB est refusée : `requires com.amazon.tv.permission.LAUNCHER_SETTINGS`). Reste à essayer l'activation à la main dans Paramètres > Accessibilité.
