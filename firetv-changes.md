@@ -173,7 +173,53 @@ Accès : ADB Wi-Fi `adb connect 192.168.1.28:5555` (ou USB) ; TWRP : `adb reboot
 
 **Fichiers hors dépôt** (disque externe Crucial X8, dossier `backup\`) : backup TWRP `firetv-tank-twrp-2026-12-12/`, APK Magisk dans `firetv-optimisation/apks/` (non versionné), `firetv-optimisation-avant-masquage.tgz` (contient les identifiants : ne pas publier).
 
-**Reste à faire** :
-1. Launcher Flutter comme HOME (intent `CATEGORY_HOME`, sans service de redirection) : vérifier minSdk Flutter ↔ API 22, puis désactiver `com.amazon.tv.launcher` et `com.amazon.firehomestarter` **au moment de** l'installation (sinon plus d'écran d'accueil).
-2. Lot C Alexa (`vizzini`, `alexa.*`, `tv.alexaalerts`, `tv.alexanotifications`) : à décider (désactiver = plus de commande vocale).
-3. Prime Video (`avod`) et Silk (`cloud9`) : laissés actifs.
+**Reste à faire** (mis à jour : voir les entrées suivantes) :
+1. ~~Launcher comme HOME~~ : fait avec **Nova**, un launcher natif (pas Flutter, trop lourd sur 1 Go de RAM).
+2. ~~Lot C Alexa~~ : désactivé.
+3. Prime Video (`avod`, `firebat`) et Silk (`cloud9`) : laissés actifs.
+
+## 2026-12-12 : Incident : `MainSettingsActivity` bloque le système
+
+`am start -n com.amazon.tv.launcher/.ui.MainSettingsActivity` → écran « fire tv » figé, puis redémarrage partiel du système : `system_server` relancé, `AmazonProfileService` non initialisé (`NullPointerException ... shouldAbortActivityStart`), **plus aucune activité ne démarre** et l'animation de démarrage tourne sans fin.
+Résolu par `adb reboot`. **Ne jamais lancer cette activité directement.**
+Les écrans de `com.amazon.tv.settings.v2` s'ouvrent sans problème (voir l'entrée Nova).
+
+## 2026-12-12 : Nova, nouvel écran d'accueil (launcher natif)
+
+Code source et instructions : **https://github.com/x3Lo/nova-firetv**
+Launcher natif (Java + framework Android, sans AndroidX, Flutter ni Gradle), APK ≈ 25 Ko, ≈ 27 Mo en RAM (accueil Amazon ≈ 110 Mo ; FLauncher montait à ≈ 180 Mo). Favoris, grille d'applis, rangée Réglages, menu ☰ (favoris, masquer…).
+
+Les Paramètres Fire TV sont dans le **même paquet** que l'accueil Amazon (`com.amazon.tv.launcher/.ui.SettingsActivity`). On désactive donc **seulement les deux écrans d'accueil** (composants), pas les paquets.
+
+| Commande lancée | Annulation |
+|---|---|
+| `adb install nova.apk` → `app.nova.firetv` | `adb uninstall app.nova.firetv` (⚠️ réactiver d'abord l'accueil Amazon, ci-dessous) |
+| `su -c 'pm disable com.amazon.firehomestarter/.HomeStarterActivity'` | `su -c 'pm enable com.amazon.firehomestarter/.HomeStarterActivity'` |
+| `su -c 'pm disable com.amazon.tv.launcher/.ui.HomeActivity_vNext'` | `su -c 'pm enable com.amazon.tv.launcher/.ui.HomeActivity_vNext'` |
+
+Réglages ouverts par Nova (`com.amazon.tv.settings.v2/...`) : `NetworkActivity`, `ApplicationsActivity`, `ControllersAndBluetoothActivity`, `DeviceActivity` (sans permission) ; `DisplayAndSoundsActivity` et `PreferencesActivity` (permission Amazon `LAUNCHER_SETTINGS`, donc ouverts via `su -c am start -n`).
+
+Vérifications : HOME (télécommande) → Nova ; **redémarrage** → Nova directement au démarrage, aucun `FATAL`/`ANR`, `AmazonProfileService` OK. **MemAvailable ≈ 358 Mo juste après le démarrage** (≈ 113 Mo au tout début).
+
+## 2026-12-12 : Lot C : Alexa désactivée
+
+Commande type : `adb shell "su -c 'pm disable-user --user 0 <paquet>'"`. Annulation : `adb shell "su -c 'pm enable <paquet>'"`.
+Paquets (dans cet ordre, avec vérification après chacun : aucun plantage, HOME → Nova) :
+`com.amazon.tv.alexanotifications`, `com.amazon.tv.alexaalerts`, `com.amazon.alexa.externalmediaplayer.fireos`, `com.amazon.alexamediaplayer.runtime.ftv`, `com.amazon.alexa.datastore.app`, `com.amazon.vizzini`.
+Conséquence : le bouton micro de la télécommande ne fait plus rien. **32 paquets désactivés** au total (`pm list packages -d`).
+
+## 2026-12-12 : Magisk : autorisations root permanentes
+
+Les autorisations précédentes n'étaient que temporaires (table `policies` vide), d'où une fenêtre Magisk à chaque commande.
+
+| Commande lancée | Annulation |
+|---|---|
+| `su -c "magisk --sqlite 'REPLACE INTO policies (uid,policy,until,logging,notification) VALUES(2000,2,0,1,0)'"` (shell ADB, toujours) | Appli Magisk → Superuser → Shell → révoquer (ou `DELETE FROM policies WHERE uid=2000`) |
+| idem avec l'uid de Nova (`dumpsys package app.nova.firetv` → `userId`) | Appli Magisk → Superuser → Nova → révoquer |
+
+⚠️ Toute session ADB autorisée a désormais le root sans confirmation (seuls les PC dont la clé a été acceptée sur la TV ont accès à ADB).
+
+## État au 2026-12-12 (soir)
+
+Accueil = **Nova** (Amazon désactivé au niveau des composants), root Magisk (shell et Nova autorisés en permanence), **32 paquets** Amazon désactivés (télémétrie, pubs, OTA, Alexa). MemAvailable ≈ 250 à 360 Mo.
+⚠️ La copie locale `Downloads\platform-tools` contient l'**ancien historique non masqué** : ne jamais la pousser (push désactivé dans sa config). Ce dépôt-ci (`Downloads\firetv-optimisation`) est la copie à jour.
