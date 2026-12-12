@@ -157,3 +157,9 @@ Vérifications :
 - OTA : aucune mise à jour en attente (`/cache/recovery` ne contient ni `command` ni fichier `update`, pas de `/data/ota_package`). Version : Fire OS 5.2.9.5 (688805020).
 - Redémarrage de contrôle : `pm list packages -d` → **26 paquets désactivés** (persistant), root OK, HOME OK, aucun crash.
 - Mémoire : Free RAM ≈ 333 Mo avant → ≈ 358 Mo après les lots, ≈ 307 Mo juste après reboot (caches en cours de remplissage).
+
+## 2026-12-12 : Dépôt public, identifiants masqués
+
+Le dépôt GitHub est passé en public. Les valeurs qui identifient l'appareil, son propriétaire ou le domicile ont été remplacées **dans tout l'historique** (`git filter-repo --replace-text`) par des repères : `<numéro-de-série>`, `<android_id>`, `<mac-bluetooth-stick>`, `<bssid-box-wifi>` (le BSSID d'une box permet de géolocaliser un domicile), `<mac-appareil-bt-1…4>` (appareils Bluetooth appairés), `<prénom>` (nom de l'appareil).
+Les vraies valeurs restent sur le stick (`getprop`, `settings get …`), et le numéro de série s'obtient avec `adb devices`. `restore.sh` n'utilise aucune de ces valeurs, il marche toujours.
+Copie complète d'avant le masquage, **à ne pas publier** : `firetv-optimisation-avant-masquage.tgz`, sur le disque externe.
