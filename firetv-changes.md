@@ -131,3 +131,29 @@ Avec le root, on désactivera proprement le launcher Amazon (étape suivante). L
 
 Vérification : `pm list packages` ne liste plus aucun des deux. HOME → `com.amazon.tv.launcher/.ui.HomeActivity_vNext` affiché, aucun crash dans logcat.
 Mémoire : Free RAM ≈ 206 Mo → **≈ 333 Mo**.
+
+## 2026-12-12 : Désactivation des paquets Amazon (root) : lots A, B et D
+
+Avec le root, `pm disable-user` passe (l'erreur `SecurityException` notée plus haut ne se produit plus). On **désactive** les paquets, on ne les désinstalle pas.
+Commande type : `adb shell "su -c 'pm disable-user --user 0 com.amazon.<paquet>'"` → `new state: disabled-user`.
+Annulation type : `adb shell "su -c 'pm enable com.amazon.<paquet>'"`. Le `restore.sh` d'origine (`firetv-backup-2026-12-12/`) réactive aussi tout.
+
+| Lot | Paquets désactivés (`com.amazon.…`) |
+|---|---|
+| **A : télémétrie** | `client.metrics`, `device.metrics`, `tv.fw.metrics`, `perfcollection`, `device.crashmanager`, `device.logmanager`, `dp.logger`, `hybridadidservice` |
+| **B : pubs, démos, vitrines** | `kso.blackbird`, `ftvads.deeplinking`, `imdb.tv.android.app`, `minitv.android.app`, `shoptv.client`, `shoptv.firetv.client`, `alexashopping`, `gamehub`, `kor.demo`, `storm.lightning.tutorial`, `tmm.tutorial`, `tv.releasenotes`, `bueller.photos`, `bueller.music` |
+| **D : mises à jour OTA** | `device.software.ota`, `device.software.ota.override`, `tv.forcedotaupdater.v2`, `tv.easyupgrade` |
+
+Annulation d'un lot complet (exemple pour le lot D) :
+```
+for p in device.software.ota device.software.ota.override tv.forcedotaupdater.v2 tv.easyupgrade; do adb shell "su -c 'pm enable com.amazon.$p'"; done
+```
+
+**Laissés actifs volontairement** : Prime Video (`avod`), Silk (`cloud9`), lot C Alexa (`vizzini`, `alexa.*`, `tv.alexaalerts`, `tv.alexanotifications`), lot E launcher (`tv.launcher`, `firehomestarter`, prévu avec le launcher Flutter).
+**Jamais touchés** : réglages (`tv.settings.*`, `device.settings`), clavier `tv.ime`, télécommande et Bluetooth (`autopairservice`, `bluetooth*`, `fireinputdevices`, `tv.keypolicymanager`), `webview`, compte Amazon (`identity.auth…`, `dcp`, `tcomm`), Appstore `venezia`, `tv.oobe`.
+
+Vérifications :
+- Après chaque lot : HOME → `com.amazon.tv.launcher/.ui.HomeActivity_vNext`, aucun `FATAL EXCEPTION` ni `ANR` dans logcat.
+- OTA : aucune mise à jour en attente (`/cache/recovery` ne contient ni `command` ni fichier `update`, pas de `/data/ota_package`). Version : Fire OS 5.2.9.5 (688805020).
+- Redémarrage de contrôle : `pm list packages -d` → **26 paquets désactivés** (persistant), root OK, HOME OK, aucun crash.
+- Mémoire : Free RAM ≈ 333 Mo avant → ≈ 358 Mo après les lots, ≈ 307 Mo juste après reboot (caches en cours de remplissage).
