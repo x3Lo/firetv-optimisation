@@ -223,3 +223,17 @@ Les autorisations précédentes n'étaient que temporaires (table `policies` vid
 
 Accueil = **Nova** (Amazon désactivé au niveau des composants), root Magisk (shell et Nova autorisés en permanence), **32 paquets** Amazon désactivés (télémétrie, pubs, OTA, Alexa). MemAvailable ≈ 250 à 360 Mo.
 ⚠️ La copie locale `Downloads\platform-tools` contient l'**ancien historique non masqué** : ne jamais la pousser (push désactivé dans sa config). Ce dépôt-ci (`Downloads\firetv-optimisation`) est la copie à jour.
+
+## 2026-12-12 : Stockage : caches Amazon vidés
+
+`/data` : 5,9 Go, dont **seulement 817 Mo libres**. Ce qui prend le plus de place :
+- la sauvegarde TWRP **sur le stick** (`/sdcard/TWRP/BACKUPS/…/firetv-stock`, ≈ 3,1 Go) ;
+- `/data/dalvik-cache` (≈ 2 Go, à laisser) ;
+- les caches des applis.
+
+| Commande lancée | Annulation |
+|---|---|
+| `su -c 'rm -rf /data/data/com.amazon.tv.launcher/cache/* /data/data/com.amazon.ftv.screensaver/cache/*'` (accueil Amazon inutilisé, images de l'écran de veille) | Rien à annuler : ce sont des caches, recréés si besoin |
+
+Résultat : **1,1 Go libre**. Les caches des applis vidéo (TF1+, Prime Video, Netflix…) sont conservés, car ils accélèrent leur démarrage.
+À décider : supprimer la sauvegarde TWRP du stick une fois **vérifiée** sa copie sur le disque externe (≈ +3 Go).
