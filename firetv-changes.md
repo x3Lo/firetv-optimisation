@@ -237,3 +237,13 @@ Accueil = **Nova** (Amazon désactivé au niveau des composants), root Magisk (s
 
 Résultat : **1,1 Go libre**. Les caches des applis vidéo (TF1+, Prime Video, Netflix…) sont conservés, car ils accélèrent leur démarrage.
 À décider : supprimer la sauvegarde TWRP du stick une fois **vérifiée** sa copie sur le disque externe (≈ +3 Go).
+
+## 2026-12-12 : Sauvegarde TWRP retirée du stick
+
+La copie sur le disque externe (`Crucial X8\backup\firetv-tank-twrp-2026-12-12\`) a été **vérifiée** : MD5 identiques aux `.md5` de TWRP pour `boot.emmc.win`, `data.ext4.win000`, `data.ext4.win001` et `system.ext4.win`.
+
+| Commande lancée | Annulation |
+|---|---|
+| `su -c 'rm -rf /data/media/0/TWRP'` | Recopier le dossier du disque externe vers `/sdcard/TWRP/BACKUPS/<numéro-de-série>/` (`adb push`), puis restaurer depuis TWRP |
+
+Résultat : **4,0 Go libres** sur `/data` (0,8 Go avant le nettoyage).
