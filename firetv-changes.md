@@ -106,3 +106,15 @@ Copie aussi présente sur le stick : `/sdcard/TWRP/BACKUPS/<numéro-de-série>/f
 | `adb shell twrp install /sdcard/Magisk-v25.2.zip` → boot `/dev/block/mmcblk0p5` patché (« Stock boot image detected »), patchs amonet boot réappliqué et recovery déjà présent | Dans TWRP : `adb shell twrp restore firetv-stock B` (boot d'origine du backup, TWRP repatche via amonet) ; ou désinstallation depuis l'appli Magisk |
 
 Journal TWRP : `[amonet] Remove boot patch... OK` → Magisk → `[amonet] Install boot patch... OK` → `[amonet] Install recovery patch... ALREADY_INSTALLED`.
+
+## 2026-12-12 : Appli Magisk + vérification du root
+
+Après le reboot, Magisk est actif (`/sbin/su -> ./magisk`, `magiskd` ≈ 0,7 Mo), mais `su -c id` donne `Permission denied` : sans l'appli Magisk, aucune demande root ne peut être accordée.
+
+| Commande lancée | Annulation |
+|---|---|
+| `adb install apks/Magisk-v25.2.apk` → `com.topjohnwu.magisk` | `adb uninstall com.topjohnwu.magisk` (⚠️ plus de gestion des accès root ; pour retirer Magisk complètement, restaurer le boot : voir l'entrée précédente) |
+| Demande root acceptée sur la TV pour **Shell** (télécommande) | Appli Magisk → Superuser → Shell → révoquer |
+
+Vérification : `adb shell su -c id` → `uid=0(root) gid=0(root) context=u:r:magisk:s0`. `magisk -c` → `25.2:MAGISK:R (25200)`. **Root OK.**
+Mémoire après reboot : Free RAM ≈ 206 Mo. FLauncher ≈ 101 Mo, appli Magisk ≈ 30 Mo (seulement quand elle est ouverte), home-redirect ≈ 3,4 Mo.
