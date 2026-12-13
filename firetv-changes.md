@@ -257,3 +257,15 @@ Le Fire TV lançait l'économiseur Amazon (photos) après 5 min d'inactivité (`
 | `settings put secure screensaver_enabled 1 && settings put secure screensaver_components app.nova.firetv/.NovaDream` | `su -c 'settings put secure screensaver_components com.amazon.ftv.screensaver/.app.services.ScreensaverService'` (ou choisir « Photos Amazon » dans Nova) |
 
 Vérifié : lancement manuel (`su -c 'service call dreams 1'`) → horloge affichée, une touche ramène à Nova. Le paquet `com.amazon.ftv.screensaver` n'est pas désactivé (il reste au choix dans Nova).
+
+## 2026-12-13 : Nova 2.3, garde-fou en cas de plantages
+
+Les deux accueils Amazon étant désactivés, un Nova qui planterait en boucle laisserait le Fire TV sans accueil. Depuis Nova 2.3, après 2 plantages en 10 minutes, Nova affiche un écran de secours : « Réessayer Nova » ou « Réactiver l'accueil Amazon ». Rien n'est fait sans confirmation.
+
+Le bouton (ou la commande de secours par ADB, si l'écran ne s'affiche pas) lance :
+
+| Commande | Annulation |
+|---|---|
+| `adb shell su -c "pm enable com.amazon.firehomestarter/.HomeStarterActivity && pm enable com.amazon.tv.launcher/.ui.HomeActivity_vNext"` | `adb shell su -c "pm disable com.amazon.firehomestarter/.HomeStarterActivity && pm disable com.amazon.tv.launcher/.ui.HomeActivity_vNext"` |
+
+Testé en simulant 2 plantages : l'écran de secours s'affiche, « Réessayer Nova » ramène l'accueil Nova, et l'accueil Amazon reste désactivé.
