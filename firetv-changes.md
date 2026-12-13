@@ -276,6 +276,6 @@ Testé en simulant 2 plantages : l'écran de secours s'affiche, « Réessayer No
 |---|---|
 | `adb shell su -c "pm disable-user com.amazon.tv.livetv"` | `adb shell su -c "pm enable com.amazon.tv.livetv"` |
 
-`com.amazon.tv.livetv` (guide des chaînes en direct Amazon, ~18 Mo en mémoire) n'est pas utilisé. **33 paquets désactivés** au total.
+`com.amazon.tv.livetv` (guide des chaînes en direct Amazon, ~18 Mo en mémoire) n'est pas utilisé. **32 paquets désactivés** au total d'après `pm list packages -d` (compté après la modification).
 
 Essayé puis annulé : `com.amazon.avod` (ancien lecteur Prime Video, ~24 Mo). Une fois désactivé, l'appli Prime Video (`com.amazon.firebat`) s'ouvre toujours, mais ne trouve plus son service de lecture (`AivPlaybackSdk`). Il a donc été réactivé (`pm enable com.amazon.avod`) : **à ne pas désactiver**.
