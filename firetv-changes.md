@@ -247,3 +247,13 @@ La copie sur le disque externe (`Crucial X8\backup\firetv-tank-twrp-2026-12-12\`
 | `su -c 'rm -rf /data/media/0/TWRP'` | Recopier le dossier du disque externe vers `/sdcard/TWRP/BACKUPS/<numéro-de-série>/` (`adb push`), puis restaurer depuis TWRP |
 
 Résultat : **4,0 Go libres** sur `/data` (0,8 Go avant le nettoyage).
+
+## 2026-12-13 : Économiseur d'écran : horloge Nova à la place des photos Amazon
+
+Le Fire TV lançait l'économiseur Amazon (photos) après 5 min d'inactivité (`screen_off_timeout` = 300000), puis se mettait en veille après 20 min (`sleep_timeout` = 1200000, inchangé). Nova 2.2 fournit son propre économiseur (`app.nova.firetv/.NovaDream`) : écran noir, heure et date discrètes qui changent de place chaque minute.
+
+| Commande lancée (via Nova › Réglages › Économiseur d'écran, en root) | Annulation |
+|---|---|
+| `settings put secure screensaver_enabled 1 && settings put secure screensaver_components app.nova.firetv/.NovaDream` | `su -c 'settings put secure screensaver_components com.amazon.ftv.screensaver/.app.services.ScreensaverService'` (ou choisir « Photos Amazon » dans Nova) |
+
+Vérifié : lancement manuel (`su -c 'service call dreams 1'`) → horloge affichée, une touche ramène à Nova. Le paquet `com.amazon.ftv.screensaver` n'est pas désactivé (il reste au choix dans Nova).
