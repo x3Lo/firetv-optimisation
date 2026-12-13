@@ -279,3 +279,11 @@ Testé en simulant 2 plantages : l'écran de secours s'affiche, « Réessayer No
 `com.amazon.tv.livetv` (guide des chaînes en direct Amazon, ~18 Mo en mémoire) n'est pas utilisé. **32 paquets désactivés** au total d'après `pm list packages -d` (compté après la modification).
 
 Essayé puis annulé : `com.amazon.avod` (ancien lecteur Prime Video, ~24 Mo). Une fois désactivé, l'appli Prime Video (`com.amazon.firebat`) s'ouvre toujours, mais ne trouve plus son service de lecture (`AivPlaybackSdk`). Il a donc été réactivé (`pm enable com.amazon.avod`) : **à ne pas désactiver**.
+
+## 2026-12-13 : Alexa (`com.amazon.vizzini`) réactivée par Fire OS à chaque démarrage
+
+Constat : `com.amazon.vizzini` (assistant vocal, ~41 Mo) était de nouveau actif alors qu'il avait été désactivé le 12/12. Il a été redésactivé (`su -c "pm disable-user --user 0 com.amazon.vizzini"`), puis le Fire TV a été redémarré. **Après le redémarrage, Fire OS le remet de lui-même à l'état « activé »** (`enabled="1"` dans `package-restrictions.xml`, sans `enabledCaller`). Les 5 autres paquets Alexa restent bien désactivés.
+
+État : `vizzini` actif (comme Fire OS l'impose). Le bouton micro reste sans effet, car les autres paquets Alexa sont toujours désactivés.
+
+Option non appliquée (elle demande l'accord de l'utilisateur) : un script de démarrage Magisk (`/data/adb/service.d/`) qui le désactive après chaque démarrage. Annulation : supprimer le script.
