@@ -286,4 +286,8 @@ Constat : `com.amazon.vizzini` (assistant vocal, ~41 Mo) était de nouveau actif
 
 État : `vizzini` actif (comme Fire OS l'impose). Le bouton micro reste sans effet, car les autres paquets Alexa sont toujours désactivés.
 
-Option non appliquée (elle demande l'accord de l'utilisateur) : un script de démarrage Magisk (`/data/adb/service.d/`) qui le désactive après chaque démarrage. Annulation : supprimer le script.
+Essayé puis retiré (avec l'accord de l'utilisateur) : un script Magisk `/data/adb/service.d/nova-alexa-off.sh` qui le désactivait 30 s après chaque démarrage. Résultat :
+- `vizzini` est une appli **persistante** (`flags=PERSISTENT`) : son processus reste en mémoire même désactivé, donc **aucun gain de mémoire** ;
+- 22 s après la désactivation, `com.amazon.cardinal` (lecture de musique, liaison Alexa) plantait au démarrage (`FATAL EXCEPTION … CardinalApplication`).
+
+Le script a été supprimé et `vizzini` réactivé (`pm enable com.amazon.vizzini`). **Conclusion : ne pas toucher à `vizzini`.**
